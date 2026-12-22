@@ -1,5 +1,8 @@
 <#
+.SYNOPSIS
  Disable Stale Devices (CHANGES DEVICES - run with -WhatIf first)
+
+.DESCRIPTION
  Reads the approval workbook and disables ONLY rows where Approve = Yes.
    - Hybrid joined (ServerAd): disables the computer in AD (Entra follows on next sync)
    - Entra joined / registered / Other: disables the device in Entra
@@ -7,10 +10,21 @@
  Every action is logged to Excel (the log is also the re-enable list).
  Nothing is deleted.
 
- Usage:
-   .\Disable-StaleDevices.ps1 -ApprovalFile "C:\Reports\StaleDevices\Approval-StaleDevices-2026-11-27.xlsx" -WhatIf
-   .\Disable-StaleDevices.ps1 -ApprovalFile "...xlsx"
-   .\Disable-StaleDevices.ps1 -ReEnableLog "C:\Reports\StaleDevices\Disable-Log-2026-12-01-0930-Live.xlsx"   (undo)
+.PARAMETER ApprovalFile
+ The approval workbook, for example Approval-StaleDevices-yyyy-MM-dd.xlsx.
+.PARAMETER ReEnableLog
+ Live Disable-Log-yyyy-MM-dd-HHmm-Live.xlsx file from a disable run. Re-enables devices that run disabled.
+.PARAMETER MonthsStale
+ Stale window in months (default 6, same as the report). Used when re-checking last sign-in.
+.PARAMETER OutputFolder
+ Log folder (default C:\Reports\StaleDevices).
+
+.EXAMPLE
+ .\Disable-StaleDevices.ps1 -ApprovalFile "C:\Reports\StaleDevices\Approval-StaleDevices-yyyy-MM-dd.xlsx" -WhatIf
+.EXAMPLE
+ .\Disable-StaleDevices.ps1 -ApprovalFile "C:\Reports\StaleDevices\Approval-StaleDevices-yyyy-MM-dd.xlsx"
+.EXAMPLE
+ .\Disable-StaleDevices.ps1 -ReEnableLog "C:\Reports\StaleDevices\Disable-Log-yyyy-MM-dd-HHmm-Live.xlsx"
 
  Requires: Microsoft.Graph.Identity.DirectoryManagement, ImportExcel, RSAT ActiveDirectory
  Roles: Cloud Device Administrator (Entra) and rights to disable computer objects in AD
