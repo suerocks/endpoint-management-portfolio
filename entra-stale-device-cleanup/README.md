@@ -18,7 +18,7 @@ Device objects build up in Entra ID and AD after hardware is retired, replaced, 
 | 2. Disable | [`Disable-StaleDevices.ps1`](Disable-StaleDevices.ps1) | Disables only rows marked Approve = Yes. Hybrid devices are disabled in AD (with a dated note in the Description); cloud and Other devices are disabled in Entra ID. Includes an undo mode (`-ReEnableLog`). |
 | 3. Delete | [`Delete-StaleDevices.ps1`](Delete-StaleDevices.ps1) | After the grace period, permanently deletes approved devices that are still disabled. Hybrid computers are deleted from AD (recursively if they have child objects such as BitLocker recovery items); the Entra object clears on the next sync. Cloud devices are deleted in Entra ID. |
 
-The full operating procedure is in [docs/Quarterly-Cleanup-Runbook.md](docs/Quarterly-Cleanup-Runbook.md).
+The full operating procedure is in [docs/Quarterly-Cleanup-Runbook.md](docs/Quarterly-Cleanup-Runbook.md). Preview synthetic sample output in [samples/README.md](samples/README.md).
 
 ```mermaid
 flowchart LR
@@ -46,6 +46,7 @@ flowchart LR
 ```powershell
 # 1. Report (read-only)
 .\List-StaleDevices.ps1
+.\List-StaleDevices.ps1 -MonthsStale 6 -OutputFolder "C:\Reports\StaleDevices"
 
 # 2. Disable approved devices
 .\Disable-StaleDevices.ps1 -ApprovalFile "C:\Reports\StaleDevices\Approval-StaleDevices-yyyy-MM-dd.xlsx" -WhatIf

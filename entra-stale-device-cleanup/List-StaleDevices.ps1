@@ -1,19 +1,44 @@
 <#
+.SYNOPSIS
  Stale Device Report (READ ONLY - no changes, no deletions)
- 1. Stale Entra devices (6 months)    3. Intune cross-check (all stale)
- 2. AD cross-check (hybrid)           4. Autopilot check (ZTDID, Device ID or serial match)
-                                      5. "Other" breakdown
-                                      6. Approval workbook (Yes/No)
- Output: Excel per join type + Autopilot Excel + Approval workbook + PDF summary
+
+.DESCRIPTION
+ Lists Entra devices with no sign-in activity for the stale window (default 6 months)
+ and cross-checks Intune last sync, AD last logon (hybrid), and Autopilot last contact
+ (matched by ZTDID, then Entra device ID, then serial number). Each device is labelled
+ Keep, Review, or Candidate.
+
+ Steps:
+   1. Stale Entra devices
+   2. AD cross-check (hybrid)
+   3. Intune cross-check (all stale)
+   4. Autopilot check (ZTDID, Device ID or serial match)
+   5. "Other" breakdown
+   6. Approval workbook (Yes/No)
+
+ Output: Excel per join type, Autopilot Excel, approval workbook, and PDF summary.
  Safe to re-run: existing output files for the same date are replaced.
+
+.PARAMETER MonthsStale
+ Stale window in months (default 6).
+
+.PARAMETER OutputFolder
+ Folder for the Excel workbooks and PDF summary (default C:\Reports\StaleDevices).
+
+.EXAMPLE
+ .\List-StaleDevices.ps1 -MonthsStale 6 -OutputFolder "C:\Reports\StaleDevices"
+
  Requires: Microsoft.Graph.Identity.DirectoryManagement, Microsoft.Graph.DeviceManagement,
            Microsoft.Graph.DeviceManagement.Enrollment, ImportExcel, RSAT ActiveDirectory,
            Microsoft Edge (PDF)
 #>
+[CmdletBinding()]
+param(
+    [int]$MonthsStale = 6,
+    [string]$OutputFolder = "C:\Reports\StaleDevices"
+)
 
 # ================= Settings =================
-$MonthsStale  = 6
-$OutputFolder = "C:\Reports\StaleDevices"
 $Cutoff       = (Get-Date).AddMonths(-$MonthsStale)
 $Stamp        = Get-Date -Format "yyyy-MM-dd"
 $EmptyGuid    = '00000000-0000-0000-0000-000000000000'
@@ -21,10 +46,12 @@ $EmptyGuid    = '00000000-0000-0000-0000-000000000000'
 # ================= Modules =================
 $mods = 'Microsoft.Graph.Identity.DirectoryManagement','Microsoft.Graph.DeviceManagement',
         'Microsoft.Graph.DeviceManagement.Enrollment','ImportExcel'
-foreach ($m in $mods) {
-    if (-not (Get-Module -ListAvailable -Name $m)) { Install-Module $m -Scope CurrentUser -Force }
-    Import-Module $m
+$missing = @($mods | Where-Object { -not (Get-Module -ListAvailable -Name $_) })
+if ($missing.Count) {
+    $names = $missing -join ', '
+    throw "Missing required module(s): $names. Install with: Install-Module $names -Scope CurrentUser"
 }
+foreach ($m in $mods) { Import-Module $m }
 $HasAD = [bool](Get-Module -ListAvailable -Name ActiveDirectory)
 if ($HasAD) { Import-Module ActiveDirectory } else { Write-Warning "ActiveDirectory module not found - AD check skipped." }
 
