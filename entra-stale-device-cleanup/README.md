@@ -14,7 +14,7 @@ Device objects build up in Entra ID and AD after hardware is retired, replaced, 
 
 | Stage | Script | What it does |
 |---|---|---|
-| 1. Report | [`StaleDevicesList2.ps1`](StaleDevicesList2.ps1) | Read-only. Lists stale Entra devices and cross-checks Intune last sync, AD last logon, and Autopilot last contact (matched by ZTDID, then Entra device ID, then serial number). Labels each device Keep, Review, or Candidate. Writes per-join-type workbooks, an Autopilot check, a PDF summary, and an approval workbook with a Yes/No column. |
+| 1. Report | [`List-StaleDevices.ps1`](List-StaleDevices.ps1) | Read-only. Lists stale Entra devices and cross-checks Intune last sync, AD last logon, and Autopilot last contact (matched by ZTDID, then Entra device ID, then serial number). Labels each device Keep, Review, or Candidate. Writes per-join-type workbooks, an Autopilot check, a PDF summary, and an approval workbook with a Yes/No column. |
 | 2. Disable | [`Disable-StaleDevices.ps1`](Disable-StaleDevices.ps1) | Disables only rows marked Approve = Yes. Hybrid devices are disabled in AD (with a dated note in the Description); cloud and Other devices are disabled in Entra ID. Includes an undo mode (`-ReEnableLog`). |
 | 3. Delete | [`Delete-StaleDevices.ps1`](Delete-StaleDevices.ps1) | After the grace period, permanently deletes approved devices that are still disabled. Hybrid computers are deleted from AD (recursively if they have child objects such as BitLocker recovery items); the Entra object clears on the next sync. Cloud devices are deleted in Entra ID. |
 
@@ -45,7 +45,7 @@ flowchart LR
 
 ```powershell
 # 1. Report (read-only)
-.\StaleDevicesList2.ps1
+.\List-StaleDevices.ps1
 
 # 2. Disable approved devices
 .\Disable-StaleDevices.ps1 -ApprovalFile "C:\Reports\StaleDevices\Approval-StaleDevices-yyyy-MM-dd.xlsx" -WhatIf
