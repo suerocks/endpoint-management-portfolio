@@ -31,7 +31,7 @@ Adjust around holidays. For example, move the review window or run the report ea
 
 | Script | Phase | Purpose |
 |---|---|---|
-| [`StaleDevicesList2.ps1`](../StaleDevicesList2.ps1) | 1. Report (read-only) | Finds devices inactive for 6+ months, cross-checks Intune, Autopilot, and AD, and builds the approval workbook and PDF summary. |
+| [`List-StaleDevices.ps1`](../List-StaleDevices.ps1) | 1. Report (read-only) | Finds devices inactive for 6+ months, cross-checks Intune, Autopilot, and AD, and builds the approval workbook and PDF summary. |
 | [`Disable-StaleDevices.ps1`](../Disable-StaleDevices.ps1) | 3. Disable | Disables approved devices in AD (hybrid) or Entra ID (cloud). Supports `-WhatIf` and `-ReEnableLog` undo. |
 | [`Delete-StaleDevices.ps1`](../Delete-StaleDevices.ps1) | 4. Delete | Permanently deletes confirmed stale, disabled devices after the grace period. Supports `-WhatIf`, a deadline guard, and live safety checks. |
 
@@ -41,7 +41,7 @@ Adjust around holidays. For example, move the review window or run the report ea
 
 ```powershell
 Set-Location C:\Reports\StaleDevices
-.\StaleDevicesList2.ps1
+.\List-StaleDevices.ps1
 ```
 
 Check that these files were created in `C:\Reports\StaleDevices\`:
