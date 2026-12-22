@@ -206,7 +206,7 @@ if ($Mode -eq 'Live') {
     if ($confirm -cne 'DELETE') { Write-Host "Cancelled. No changes made."; return }
 }
 
-Connect-MgGraph -Scopes "Device.ReadWrite.All" -UseDeviceCode -NoWelcome
+Connect-MgGraph -Scopes "Device.ReadWrite.All","DeviceManagementServiceConfig.ReadWrite.All" -UseDeviceCode -NoWelcome
 
 $apAll = $null   # Autopilot identities, loaded only if a Retired row needs them
 

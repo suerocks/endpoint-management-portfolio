@@ -82,7 +82,7 @@ if ($PSCmdlet.ParameterSetName -eq 'ReEnable') {
         try {
             if ($r.Target -eq 'AD') {
                 if ($PSCmdlet.ShouldProcess($r.DisplayName, 'Enable AD computer')) {
-                    Enable-ADComputer -Identity $r.DisplayName
+                    Enable-ADAccount -Identity (Get-ADComputer -Identity $r.DisplayName)
                     Write-Log $r 'AD' 'Enable AD computer' 'Done' ''
                 } else { Write-Log $r 'AD' 'Enable AD computer' 'WhatIf' '' }
             } else {
@@ -140,7 +140,7 @@ foreach ($row in $approved) {
             if (-not $c.Enabled) { Write-Log $row 'AD' 'Disable AD computer' 'Skipped - already disabled' ''; continue }
 
             if ($PSCmdlet.ShouldProcess($row.DisplayName, 'Disable AD computer')) {
-                Disable-ADComputer -Identity $c
+                Disable-ADAccount -Identity $c
                 Set-ADComputer -Identity $c -Description ("Disabled by stale cleanup {0}. Prev: {1}" -f $Now.ToString('yyyy-MM-dd'), $c.Description)
                 Write-Log $row 'AD' 'Disable AD computer' 'Done' ''
             } else { Write-Log $row 'AD' 'Disable AD computer' 'WhatIf' '' }
