@@ -1,0 +1,12 @@
+# Report and output files
+*.xlsx
+*.csv
+*.log
+*.pdf
+*.html
+
+# OS and editor files
+Thumbs.db
+.DS_Store
+desktop.ini
+.vscode/

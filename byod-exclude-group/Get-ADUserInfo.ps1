@@ -16,7 +16,7 @@ foreach ($user in $users) {
     $name = $user.Name
     try {
         # Search for the user in AD by their display name
-        $adUser = Get-ADUser -Filter {DisplayName -eq $name} -Properties SamAccountName, UserPrincipalName -ErrorAction Stop
+        $adUser = Get-ADUser -Filter "DisplayName -eq '$($name -replace "'","''")'" -Properties SamAccountName, UserPrincipalName -ErrorAction Stop
         
         if ($adUser) {
             $results += [PSCustomObject]@{
