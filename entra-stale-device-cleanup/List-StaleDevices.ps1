@@ -86,7 +86,7 @@ function Find-Autopilot($device, $intuneRec) {
 
 # ================= Connect =================
 Connect-MgGraph -Scopes "Device.Read.All","DeviceManagementManagedDevices.Read.All",
-                        "DeviceManagementServiceConfig.ReadWrite.All" -NoWelcome
+                        "DeviceManagementServiceConfig.Read.All" -NoWelcome
 
 # ================= STEP 1: Stale Entra devices =================
 Write-Host "Step 1: Retrieving Entra devices..."
@@ -369,7 +369,7 @@ $($rows3 -join "`n")
 <b>Keep:</b> stale in Entra but active in Intune, AD or Autopilot. Do not remove.<br>
 <b>Review:</b> Autopilot object whose hardware shows no recent activity, or has no Autopilot record. Confirm before removal.<br>
 <b>Candidate:</b> no recent activity in any checked system. Proceeds to team approval.<br>
-Hybrid joined devices are removed at the source (AD), and their ConfigMgr records removed at deletion time.<br>
+Hybrid joined devices are removed at the source (AD). ConfigMgr and Intune records are not removed by these scripts; clean those up separately if needed.<br>
 Approval workbook: Approval-StaleDevices-$Stamp.xlsx (Approve Yes/No per device).<br>
 This report is read only. No devices were changed or deleted.
 </p>

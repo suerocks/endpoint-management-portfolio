@@ -22,7 +22,7 @@ Adjust around holidays. For example, move the review window or run the report ea
 
 - **Shell:** PowerShell 7 (`pwsh.exe`) run as Administrator on a domain-joined admin workstation that can reach a domain controller.
 - **Entra role:** Cloud Device Administrator. Autopilot/Intune device admin rights are only needed to remove retired Autopilot identities.
-- **Graph scopes:** discovery uses `Device.Read.All`, `DeviceManagementManagedDevices.Read.All`, and `DeviceManagementServiceConfig.ReadWrite.All`. Disable uses `Device.ReadWrite.All`; delete uses `Device.ReadWrite.All` and `DeviceManagementServiceConfig.ReadWrite.All` (for retired Autopilot identity removal).
+- **Graph scopes:** discovery uses `Device.Read.All`, `DeviceManagementManagedDevices.Read.All`, and `DeviceManagementServiceConfig.Read.All`. Disable uses `Device.ReadWrite.All`; delete uses `Device.ReadWrite.All` and `DeviceManagementServiceConfig.ReadWrite.All` (for retired Autopilot identity removal).
 - **AD rights:** delegated rights to disable computer objects, update the Description attribute, and delete computer objects, including child objects such as BitLocker recovery information.
 - **Modules:** RSAT ActiveDirectory, `Microsoft.Graph.Identity.DirectoryManagement`, `Microsoft.Graph.DeviceManagement`, `Microsoft.Graph.DeviceManagement.Enrollment`, ImportExcel. Microsoft Edge is used for the headless PDF summary.
 - **Working folder:** `C:\Reports\StaleDevices\` (created by the scripts if missing).
