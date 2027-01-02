@@ -47,3 +47,7 @@ Clears each user profile's local Temp folder and writes a log. It was used from 
 ## Before you run anything
 
 Read the README in each folder. Several scripts change devices or Active Directory. Test on one device first, and use `-WhatIf` where it is supported.
+
+## Contact
+
+Open to Cloud & Identity and endpoint engineering conversations. Connect with me on [LinkedIn](https://www.linkedin.com/in/ag-sue).
